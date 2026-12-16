@@ -1,0 +1,47 @@
+# 수강과목 관리 프로그램
+
+대구가톨릭대학교 **컴퓨터공학전공(2026학번 교육과정)** 기준으로 수강내역을 관리하고 졸업요건·평점·다음 학기 수강 추천을 보여주는 PySide6 데스크톱 앱입니다.
+
+## 실행
+
+```bash
+uv sync
+uv run sugang                 # 앱 실행
+uv run pytest                 # 테스트
+```
+
+옵션: `--year 2027` (다른 교육과정 연도 폴더), `--data-dir <경로>` (다른 학과 데이터), `--db <파일>` (수강내역 저장 위치, 기본 `user_data/sugang.db`).
+
+## 기능
+
+| 탭 | 내용 |
+|----|------|
+| 수강내역 | 과목 추가/수정/삭제. 교육과정 과목을 고르면 과목명·학점·이수구분 자동 입력. 성적 비우면 "수강중" |
+| 졸업요건 | 졸업 130 / 전공 72 / 교양필수 17학점 진행률, 교양필수 항목별 이수 여부, 미이수 전공필수, 졸업인증제 체크 |
+| 성적 | 학기별 평점, 누적 평점 (재수강은 최근 성적만, P는 평점 제외) |
+| 수강 추천 | 학년·학기 기준 추천: 미이수 전공필수 → 해당 학년 과목 → 다음 학년 선이수, 선수과목 미이수 표시 |
+
+## 구조
+
+```
+data/dcu/computer_engineering/
+  2026/courses.csv            교과목 (편람 + 학부 홈페이지 대조)
+  2026/graduation_rules.yaml  졸업요건
+  2026/prerequisites.csv      선수과목 (⚠ 추정값)
+  2027/courses.csv            신 교육과정 개편안 (미확정)
+  grade_scale.yaml            성적 환산 (⚠ 4.5 만점 가정)
+references/                   원본 자료와 출처 (SOURCES.md)
+src/sugang/
+  models/       도메인 모델
+  repository/   데이터 로딩(catalog.py), 수강내역 SQLite(store.py)
+  services/     enrollment · gpa · graduation · recommend
+  ui/           PySide6 화면
+tests/
+user_data/      개인 수강내역 (git 제외)
+```
+
+## 데이터 주의사항
+
+- 출처와 확인일은 `references/SOURCES.md` 참고.
+- `prerequisites.csv`의 선수과목 관계는 공식 자료가 없어 교육과정 순서로 추정한 값(`source=inferred`)입니다.
+- `grade_scale.yaml`은 학교 규정으로 확인하지 않은 가정값(`verified: false`)입니다.

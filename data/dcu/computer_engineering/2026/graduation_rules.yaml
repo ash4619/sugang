@@ -1,0 +1,48 @@
+# 대구가톨릭대학교 컴퓨터소프트웨어학부(현 컴퓨터인공지능학부) 컴퓨터공학전공
+# 적용: 2026학번 (교육과정편람 2026, 단수전공 기준)
+# 출처: references/SOURCES.md
+meta:
+  university: 대구가톨릭대학교
+  school: 컴퓨터소프트웨어학부
+  major: 컴퓨터공학전공
+  curriculum_year: 2026
+  field: 자연공학
+  verified_at: 2026-12-16
+
+credits:
+  total_min: 130
+  major_min: 72              # 단수전공. 복수전공 시 주전공 39
+  general_required_total: 17 # 건학이념및인성 5 + 기초교양 12
+  cross_listing_max: 21      # 크로스리스팅 과목은 재학 중 21학점까지 전공 인정
+  major_required: from_curriculum   # courses.csv의 category=전공필수 과목은 모두 이수
+
+# 교양필수 (2026학년도 교양교육과정 영역별 이수기준)
+# 각 항목은 id로 수강내역의 ge_area와 매칭. courses에 있는 과목명은 이름으로도 자동 매칭.
+general_education_required:
+  - {id: chamsam1, area: 건학이념및인성, name: 참삶의길I, credits: 2, courses: [참삶의길I, 참삶의길Ⅰ]}
+  - {id: chamsam2, area: 건학이념및인성, name: 참삶의길II, credits: 2, courses: [참삶의길II, 참삶의길Ⅱ]}
+  - {id: insung_camp, area: 건학이념및인성, name: 인성캠프, credits: 1, courses: [인성캠프]}
+  - {id: foreign_lang, area: 기초교양-외국어, name: "외국어 (동일 언어 4학점)", credits: 4, courses: []}
+  - {id: reading, area: 기초교양-고전읽기, name: 독서와토론, credits: 2, courses: [독서와토론]}
+  - {id: ai_thinking, area: 기초교양-AI·SW, name: 인공지능시대의컴퓨팅적사고, credits: 2, courses: [인공지능시대의컴퓨팅적사고]}
+  - {id: coding, area: 기초교양-AI·SW, name: "실생활과 코딩 (C프로그래밍기초 외 택1)", credits: 2, courses: [C프로그래밍기초]}
+  - {id: ai_problem, area: 기초교양-AI·SW, name: AI활용창의적문제해결, credits: 2, courses: [AI활용창의적문제해결]}
+
+general_education_elective:
+  note: "글쓰기와말하기(자유선택), 균형교양, 일반교양 — 최소학점 규정 없음. 졸업학점 130을 채우는 데 사용"
+
+certification:              # 졸업인증제 — 미취득 시 졸업 불가 (19학번~ 컴퓨터공학)
+  social_service:
+    sarang_nanum_hours_min: 12
+    total_volunteer_hours_min: 32
+  department_area_1:        # 1개 이상
+    any_of:
+      - "공인 어학 TOEIC 800 이상 또는 동급"
+      - "자격증: 정보처리기사, 정보보안기사, 리눅스마스터1급, CCNA/CCNP, OCJP/OCA/OCP, SQLP 등"
+      - "TOPCIT 250점 이상"
+      - "취업자"
+      - "본교 대학원 입학 예정자"
+  department_area_2:
+    all_of:
+      - "캡스톤디자인(오픈소스 기반 산학협력 공동 프로젝트) 구현 + 교내·외 전시"
+      - "TOPCIT 2회 이상 응시 (3·4학년)"
