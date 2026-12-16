@@ -9,6 +9,7 @@ import yaml
 
 from sugang.models import (
     Catalog,
+    CatalogRef,
     Course,
     GERequirement,
     GradeScale,
@@ -17,8 +18,10 @@ from sugang.models import (
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_DATA_DIR = PROJECT_ROOT / "data" / "dcu" / "computer_engineering"
+DATA_ROOT = PROJECT_ROOT / "data"
+DEFAULT_DATA_DIR = DATA_ROOT / "dcu" / "computer_engineering"
 DEFAULT_YEAR = "2026"
+DEFAULT_CATALOG = "dcu/computer_engineering/2026"
 
 
 def _semesters(raw: str) -> tuple[str, ...]:
@@ -92,6 +95,39 @@ def load_grade_scale(path: Path) -> GradeScale:
     )
 
 
+def discover_catalogs(root: Path = DATA_ROOT) -> list[CatalogRef]:
+    """data/<학교>/<학과>/<연도>/ 중 졸업요건(graduation_rules.yaml)과 교과목이 모두 있는 것."""
+    refs = []
+    for rules in sorted(root.glob("*/*/*/graduation_rules.yaml")):
+        year_dir = rules.parent
+        if not (year_dir / "courses.csv").exists() or not (year_dir.parent / "grade_scale.yaml").exists():
+            continue
+        meta = (yaml.safe_load(rules.read_text(encoding="utf-8")) or {}).get("meta", {})
+        refs.append(
+            CatalogRef(
+                path=year_dir.relative_to(root).as_posix(),
+                university=str(meta.get("university", year_dir.parts[-3])),
+                major=str(meta.get("major", year_dir.parts[-2])),
+                year=year_dir.name,
+            )
+        )
+    return refs
+
+
+def catalog_for_entry_year(refs: list[CatalogRef], dept_path: str, entry_year: int) -> CatalogRef | None:
+    """학번에 맞는 교육과정. 정확히 없으면 학번 이하 중 가장 최근, 그것도 없으면 가장 오래된 것."""
+    same = sorted((r for r in refs if r.dept_path == dept_path), key=lambda r: int(r.year))
+    if not same:
+        return None
+    older = [r for r in same if int(r.year) <= entry_year]
+    return older[-1] if older else same[0]
+
+
+def load_catalog_ref(path: str, root: Path = DATA_ROOT) -> Catalog:
+    year_dir = root / path
+    return load_catalog(year_dir.parent, year_dir.name)
+
+
 def load_catalog(data_dir: Path = DEFAULT_DATA_DIR, year: str = DEFAULT_YEAR) -> Catalog:
     year_dir = data_dir / year
     rules_path = year_dir / "graduation_rules.yaml"
@@ -101,5 +137,5 @@ def load_catalog(data_dir: Path = DEFAULT_DATA_DIR, year: str = DEFAULT_YEAR) ->
         prerequisites=load_prerequisites(year_dir / "prerequisites.csv"),
         rules=load_rules(rules_path),
         grade_scale=load_grade_scale(data_dir / "grade_scale.yaml"),
-        label=f"{meta.get('university', '')} {meta.get('major', '')} {year}학번".strip(),
+        label=f"{meta.get('university', '')} {meta.get('major', '')} {year} 교육과정".strip(),
     )

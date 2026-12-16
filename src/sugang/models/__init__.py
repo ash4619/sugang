@@ -99,6 +99,64 @@ class Enrollment:
         return (self.taken_year, TERMS.index(self.term) if self.term in TERMS else 0)
 
 
+PLAN_GRADE = "PLAN"  # 계획·가정 과목: 이수한 것으로 보고 평점에는 넣지 않음
+
+Term = tuple[int, str]  # (연도, 학기) 예: (2027, "1")
+
+
+@dataclass
+class PlannedCourse:
+    """학기 계획에 넣은 과목. code가 없으면 '자유선택'처럼 자리만 잡아 둔 항목."""
+
+    name: str
+    credits: float
+    category: str
+    plan_year: int
+    term: str
+    code: str = ""
+    ge_area: str = ""
+    auto: bool = False  # 자동 계획으로 생성됨
+    id: int | None = None
+
+    @property
+    def term_key(self) -> Term:
+        return (self.plan_year, self.term)
+
+    @property
+    def term_order(self) -> tuple[int, int]:
+        return (self.plan_year, TERMS.index(self.term) if self.term in TERMS else 0)
+
+    def as_enrollment(self, grade: str | None = PLAN_GRADE) -> Enrollment:
+        return Enrollment(
+            name=self.name,
+            credits=self.credits,
+            category=self.category,
+            taken_year=self.plan_year,
+            term=self.term,
+            grade=grade,
+            code=self.code,
+            ge_area=self.ge_area,
+        )
+
+
+@dataclass(frozen=True)
+class CatalogRef:
+    """data/ 아래에서 찾은 학과·교육과정 하나."""
+
+    path: str  # data/ 기준 상대경로, 예: dcu/computer_engineering/2026
+    university: str
+    major: str
+    year: str
+
+    @property
+    def label(self) -> str:
+        return f"{self.university} {self.major} {self.year} 교육과정"
+
+    @property
+    def dept_path(self) -> str:
+        return self.path.rsplit("/", 1)[0]
+
+
 @dataclass
 class Catalog:
     """한 학과·교육과정 연도의 데이터 묶음."""

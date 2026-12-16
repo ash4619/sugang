@@ -67,7 +67,7 @@ class EnrollmentDialog(QDialog):
         for g in catalog.grade_scale.grades:
             self.grade_combo.addItem(g, g)
 
-        form = QFormLayout()
+        form = self.form = QFormLayout()
         form.addRow("교육과정 과목", self.course_combo)
         form.addRow("과목코드", self.code_edit)
         form.addRow("과목명 *", self.name_edit)

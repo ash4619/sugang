@@ -86,3 +86,20 @@ def recommend(
 
     result.sort(key=lambda r: (r.blocked, r.priority, bool(r.missing_prereqs), r.course.year, r.course.name))
     return result
+
+
+def curriculum_for(catalog: Catalog, year: int, term: str, include_teaching: bool = False) -> list[Recommendation]:
+    """수강내역과 상관없이 교육과정에서 year학년 term학기에 배정된 과목 (전공필수 먼저)."""
+    result = []
+    for c in catalog.courses:
+        if c.year != year or not _offered(c, term):
+            continue
+        if c.category == TEACHING and not include_teaching:
+            continue
+        required = c.category == MAJOR_REQUIRED
+        reasons = [f"{year}학년 {term}학기 교육과정" + (" 전공필수" if required else "")]
+        if c.capstone:
+            reasons.append("캡스톤디자인")
+        result.append(Recommendation(c, 1 if required else 2, reasons))
+    result.sort(key=lambda r: (r.priority, r.course.name))
+    return result

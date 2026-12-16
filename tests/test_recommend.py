@@ -59,3 +59,13 @@ def test_teaching_courses_excluded_by_default(catalog):
 def test_far_future_courses_not_recommended(catalog):
     recs = recommend(catalog, [], target_year=1, target_term="1")
     assert all(r.course.year <= 2 for r in recs)
+
+
+def test_curriculum_for_lists_only_that_term(catalog):
+    from sugang.services.recommend import curriculum_for
+
+    recs = curriculum_for(catalog, 3, "1")
+    assert recs and all(r.course.year == 3 and "1" in r.course.semesters for r in recs)
+    assert all(r.course.category != "교직" for r in recs)
+    req = [r.priority for r in recs]
+    assert req == sorted(req)  # 전공필수 먼저
