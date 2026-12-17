@@ -135,7 +135,7 @@ def check_graduation(
 
     cert = {k: bool((certification or {}).get(k, False)) for k in CERT_KEYS}
 
-    notes = []
+    notes = list(rules.notes)
     if excess:
         notes.append(f"크로스리스팅 과목 {excess:g}학점은 전공 인정 상한({cap:g}학점)을 넘어 전공학점에서 제외했습니다.")
     if not scale.verified:

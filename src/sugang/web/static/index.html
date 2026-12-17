@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수강계획 도우미</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <strong>수강계획 도우미</strong>
+    <span id="catalog-label" class="muted"></span>
+  </div>
+  <div class="top-actions">
+    <button class="ghost" id="btn-settings">학과·학번 변경</button>
+    <button class="ghost" id="btn-export">백업 내보내기</button>
+    <label class="ghost button">백업 불러오기<input type="file" id="file-import" accept="application/json" hidden></label>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="home" class="active">홈</button>
+  <button data-tab="enrollments">수강내역</button>
+  <button data-tab="graduation">졸업요건</button>
+  <button data-tab="planner">학기 계획</button>
+  <button data-tab="whatif">What-If</button>
+  <button data-tab="gpa">성적</button>
+  <button data-tab="recommend">수강 추천</button>
+</nav>
+
+<main>
+  <!-- 홈 -->
+  <section id="tab-home" class="tab active">
+    <h1 id="home-title"></h1>
+    <p id="home-sub" class="muted"></p>
+    <div class="cards">
+      <article class="card">
+        <h2>① 졸업요건</h2>
+        <div class="big" id="home-track"></div>
+        <div id="home-bars"></div>
+        <p id="home-track-detail" class="muted small"></p>
+        <a href="#graduation" class="link" data-goto="graduation">졸업요건 자세히 →</a>
+      </article>
+      <article class="card">
+        <h2>② 졸업까지 계획</h2>
+        <div class="big" id="home-plan"></div>
+        <p id="home-plan-detail" class="muted"></p>
+        <a href="#planner" class="link" data-goto="planner">학기 계획 열기 →</a>
+        <a href="#whatif" class="link" data-goto="whatif">What-If로 가정해 보기 →</a>
+      </article>
+      <article class="card">
+        <h2>③ 다음 학기</h2>
+        <div class="big" id="home-next-title"></div>
+        <ul id="home-next" class="plain"></ul>
+        <p id="home-next-hint" class="muted small"></p>
+        <a href="#recommend" class="link" data-goto="recommend">수강 추천 보기 →</a>
+      </article>
+    </div>
+    <p id="home-notes" class="muted small"></p>
+  </section>
+
+  <!-- 수강내역 -->
+  <section id="tab-enrollments" class="tab">
+    <div class="toolbar">
+      <h1>수강내역</h1>
+      <button class="primary" id="btn-add-enrollment">과목 추가</button>
+    </div>
+    <p class="muted small">성적을 비워 두면 '수강중'으로 처리됩니다. 재수강은 가장 최근 성적만 반영됩니다.</p>
+    <table class="grid">
+      <thead><tr><th>연도-학기</th><th>과목코드</th><th>과목명</th><th>이수구분</th><th class="num">학점</th><th>성적</th><th></th></tr></thead>
+      <tbody id="enrollment-rows"></tbody>
+    </table>
+    <p id="enrollment-empty" class="empty">아직 수강내역이 없습니다. [과목 추가]로 시작하세요.</p>
+  </section>
+
+  <!-- 졸업요건 -->
+  <section id="tab-graduation" class="tab">
+    <h1>졸업요건</h1>
+    <div id="grad-status" class="big"></div>
+    <div id="grad-bars"></div>
+    <div class="two">
+      <div>
+        <h2>교양필수</h2>
+        <ul id="grad-ge" class="checklist"></ul>
+      </div>
+      <div>
+        <h2>미이수 전공필수</h2>
+        <ul id="grad-missing" class="plain"></ul>
+        <h2>졸업인증제</h2>
+        <div id="grad-cert"></div>
+      </div>
+    </div>
+    <p id="grad-notes" class="muted small"></p>
+  </section>
+
+  <!-- 학기 계획 -->
+  <section id="tab-planner" class="tab">
+    <h1 id="plan-summary"></h1>
+    <p id="plan-detail" class="muted"></p>
+    <div class="toolbar">
+      <label>학기당 최대 <input type="number" id="plan-max" min="9" max="24" value="18" class="narrow">학점</label>
+      <button class="primary" id="btn-auto-plan">자동 계획 생성</button>
+      <button id="btn-clear-auto">자동 항목 지우기</button>
+      <span class="spacer"></span>
+      <button id="btn-add-plan">과목 추가</button>
+    </div>
+    <div id="plan-terms" class="terms"></div>
+    <p class="muted small">자동 계획은 교육과정의 학년·개설학기와 (추정) 선수과목을 따릅니다. '자유선택'은 교양선택·일반선택 등 아무 과목으로 채울 자리입니다. 직접 추가·수정한 항목은 자동 계획을 다시 만들어도 유지됩니다.</p>
+  </section>
+
+  <!-- What-If -->
+  <section id="tab-whatif" class="tab">
+    <h1>What-If</h1>
+    <p class="muted">'이번 학기 과목이 F라면?', '계획대로 다 들으면?', '다른 학번 교육과정이었다면?' — 실제 수강내역은 바뀌지 않습니다.</p>
+    <div class="two">
+      <div>
+        <h2>가정 조건</h2>
+        <label class="row">교육과정 <select id="wi-catalog"></select></label>
+        <label class="row"><input type="checkbox" id="wi-plans"> 학기 계획 과목을 모두 이수했다고 가정</label>
+        <h2>수강중 과목의 가정 성적</h2>
+        <table class="grid"><tbody id="wi-grades"></tbody></table>
+        <p id="wi-none" class="empty">수강중인 과목이 없습니다.</p>
+      </div>
+      <div>
+        <h2>결과 비교</h2>
+        <table class="grid">
+          <thead><tr><th>항목</th><th>현재</th><th>가정</th></tr></thead>
+          <tbody id="wi-result"></tbody>
+        </table>
+        <p id="wi-verdict" class="verdict"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 성적 -->
+  <section id="tab-gpa" class="tab">
+    <h1>성적</h1>
+    <div id="gpa-total" class="big"></div>
+    <p id="gpa-sub" class="muted"></p>
+    <table class="grid">
+      <thead><tr><th>학기</th><th class="num">평점</th><th></th><th class="num">평점 학점</th><th class="num">취득 학점</th></tr></thead>
+      <tbody id="gpa-rows"></tbody>
+    </table>
+  </section>
+
+  <!-- 수강 추천 -->
+  <section id="tab-recommend" class="tab">
+    <h1>수강 추천</h1>
+    <div class="toolbar">
+      <label><input type="number" id="rec-entry" class="narrow" min="2000" max="2100">학번</label>
+      <select id="rec-grade"><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option><option value="4">4학년</option></select>
+      <select id="rec-term"><option value="1">1학기</option><option value="2">2학기</option></select>
+      <label><input type="checkbox" id="rec-teaching"> 교직 과목 포함</label>
+      <label><input type="checkbox" id="rec-history" checked> 내 수강내역 반영</label>
+    </div>
+    <p id="rec-info" class="muted"></p>
+    <table class="grid">
+      <thead><tr><th>우선순위</th><th>과목코드</th><th>과목명</th><th>이수구분</th><th class="num">학점</th><th>추천 이유</th><th></th></tr></thead>
+      <tbody id="rec-rows"></tbody>
+    </table>
+    <p id="rec-total" class="muted"></p>
+    <p class="muted small">선수과목은 공식 자료가 없어 교육과정 순서로 추정한 값입니다.</p>
+  </section>
+</main>
+
+<footer class="muted small">
+  수강내역은 이 브라우저에만 저장되고 서버에는 남지 않습니다. 브라우저 데이터를 지우기 전에 [백업 내보내기]를 해 두세요.
+  · 졸업요건은 공식 편람 기준이지만, 최종 확인은 학교 e-Advisor에서 하세요.
+</footer>
+
+<!-- 학과·학번 선택 -->
+<dialog id="dlg-onboarding">
+  <form method="dialog" id="form-onboarding">
+    <h2>수강계획 도우미를 시작합니다</h2>
+    <p>본인 학과와 학번(입학년도)을 고르면 그 교육과정 기준으로 졸업요건을 계산합니다.</p>
+    <label class="row">학과(전공) <select id="ob-dept"></select></label>
+    <label class="row">입학년도 <input type="number" id="ob-year" min="2000" max="2100"></label>
+    <p id="ob-notice"></p>
+    <p class="muted small">목록에 학과가 없나요? 서버의 data/ 폴더에 학과 데이터를 추가하면 여기에 나타납니다.</p>
+    <div class="actions">
+      <button value="cancel" id="ob-cancel" formnovalidate>취소</button>
+      <button value="ok" class="primary">확인</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 과목 입력 (수강내역 · 계획 공용) -->
+<dialog id="dlg-course">
+  <form method="dialog" id="form-course">
+    <h2 id="course-title"></h2>
+    <label class="row">교육과정에서 찾기
+      <input list="course-list" id="c-search" placeholder="과목명 또는 코드 (직접 입력도 가능)" autocomplete="off">
+    </label>
+    <datalist id="course-list"></datalist>
+    <label class="row">과목명 <input id="c-name" required></label>
+    <label class="row">과목코드 <input id="c-code" placeholder="선택"></label>
+    <div class="row-group">
+      <label>학점 <input type="number" id="c-credits" min="0.5" max="12" step="0.5" required class="narrow"></label>
+      <label>이수구분 <select id="c-category"></select></label>
+    </div>
+    <label class="row" id="c-ge-row">교양필수 항목 <span class="muted small">(교양선택은 균형교양처럼 필수 영역을 채울 때만)</span> <select id="c-ge"></select></label>
+    <div class="row-group">
+      <label><span id="c-year-label">수강 연도</span> <input type="number" id="c-year" min="2000" max="2100" required class="narrow"></label>
+      <label>학기 <select id="c-term"></select></label>
+      <label id="c-grade-row">성적 <select id="c-grade"></select></label>
+    </div>
+    <p id="c-errors" class="error"></p>
+    <div class="actions">
+      <button value="cancel" formnovalidate>취소</button>
+      <button value="ok" class="primary">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

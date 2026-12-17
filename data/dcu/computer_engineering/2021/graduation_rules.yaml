@@ -1,0 +1,199 @@
+# 대구가톨릭대학교 컴퓨터소프트웨어학부 컴퓨터공학전공 — 2021학번 (단수전공)
+# 출처: 교육과정편람(2021) 컴퓨터공학전공·컴퓨터소프트웨어학부, 교육과정편성및운영기준(2021), 교양교육과정(2021)
+# 자세한 출처는 references/SOURCES.md
+meta:
+  university: 대구가톨릭대학교
+  school: 컴퓨터소프트웨어학부
+  major: 컴퓨터공학전공
+  curriculum_year: 2021
+  field: 자연공학
+  verified_at: '2026-12-17'
+credits:
+  total_min: 130
+  major_min: 72
+  general_required_total: 24
+  cross_listing_max: 12
+  major_required: from_curriculum
+general_education_required:
+- id: catholic
+  area: 건학이념및인성
+  name: 가톨릭사상
+  credits: 2
+  courses:
+  - 가톨릭사상
+- id: chamsam
+  area: 건학이념및인성
+  name: 참삶의길
+  credits: 2
+  courses:
+  - 참삶의길
+- id: insung_camp
+  area: 건학이념및인성
+  name: 인성캠프
+  credits: 1
+  courses:
+  - 인성캠프
+- id: foreign_lang
+  area: 기초교양-외국어
+  name: 외국어 (동일 언어 4학점)
+  credits: 4
+  courses: []
+  note: '교양교육과정(2021) 기초교양-외국어: 1학기에 실용영어 I(말하기·회화) 또는 실용○○어 I, 2학기에 II'
+  steps:
+  - term: '1'
+    credits: 2
+    name: 외국어 I (실용영어 I 말하기·회화 또는 실용○○어 I)
+  - term: '2'
+    credits: 2
+    name: 외국어 II (실용영어 II 말하기·회화 또는 실용○○어 II)
+  offered:
+  - code: '107858'
+    name: 실용영어 I(말하기)초급
+    credits: 1.0
+    term: '1'
+  - code: '107859'
+    name: 실용영어 I(말하기)중급
+    credits: 1.0
+    term: '1'
+  - code: '107860'
+    name: 실용영어 I(말하기)고급
+    credits: 1.0
+    term: '1'
+  - code: '107861'
+    name: 실용영어 I(회화)초급
+    credits: 1.0
+    term: '1'
+  - code: '107862'
+    name: 실용영어 I(회화)중급
+    credits: 1.0
+    term: '1'
+  - code: '107863'
+    name: 실용영어 I(회화)고급
+    credits: 1.0
+    term: '1'
+  - code: '107870'
+    name: 실용중국어I
+    credits: 2.0
+    term: '1'
+  - code: '107872'
+    name: 실용일본어I
+    credits: 2.0
+    term: '1'
+  - code: '107874'
+    name: 실용러시아어I
+    credits: 2.0
+    term: '1'
+  - code: '107876'
+    name: 실용스페인어I
+    credits: 2.0
+    term: '1'
+  - code: '108518'
+    name: 실용한국어Ⅰ
+    credits: 2.0
+    term: '1'
+  - code: '107864'
+    name: 실용영어 II(말하기) 초급
+    credits: 1.0
+    term: '2'
+  - code: '107865'
+    name: 실용영어 II(말하기) 중급
+    credits: 1.0
+    term: '2'
+  - code: '107866'
+    name: 실용영어 II(말하기) 고급
+    credits: 1.0
+    term: '2'
+  - code: '107867'
+    name: 실용영어 II(회화)초급
+    credits: 1.0
+    term: '2'
+  - code: '107868'
+    name: 실용영어 II(회화)중급
+    credits: 1.0
+    term: '2'
+  - code: '107869'
+    name: 실용영어 II(회화) 고급
+    credits: 1.0
+    term: '2'
+  - code: '107871'
+    name: 실용중국어II
+    credits: 2.0
+    term: '2'
+  - code: '107873'
+    name: 실용일본어II
+    credits: 2.0
+    term: '2'
+  - code: '107875'
+    name: 실용러시아어II
+    credits: 2.0
+    term: '2'
+  - code: '107877'
+    name: 실용스페인어II
+    credits: 2.0
+    term: '2'
+  - code: '108519'
+    name: 실용한국어Ⅱ
+    credits: 2.0
+    term: '2'
+- id: reading
+  area: 기초교양-고전읽기
+  name: 독서와토론
+  credits: 3
+  courses:
+  - 독서와토론
+- id: sw_common
+  area: 기초교양-소프트웨어
+  name: 문제해결과 컴퓨팅적사고
+  credits: 2
+  courses:
+  - 문제해결과컴퓨팅적사고
+  - 문제해결과 컴퓨팅적사고
+- id: sw_field
+  area: 기초교양-소프트웨어(계열필수)
+  name: 소프트웨어 계열필수 (자연공학계열 택1)
+  credits: 2
+  courses:
+  - R프로그래밍기초
+  - C프로그래밍기초
+  - 파이썬프로그래밍기초
+- id: sw_dept
+  area: 기초교양-소프트웨어(학과선정)
+  name: 소프트웨어 학과선정 과목 1과목
+  credits: 2
+  courses: []
+- id: balance_own
+  area: 균형교양-소속계열
+  name: 균형교양 소속계열 (자연과수리·과학과기술)
+  credits: 2
+  courses: []
+- id: balance_other1
+  area: 균형교양-타계열
+  name: 균형교양 타계열 영역 ①
+  credits: 2
+  courses: []
+- id: balance_other2
+  area: 균형교양-타계열
+  name: 균형교양 타계열 영역 ② (①과 다른 영역)
+  credits: 2
+  courses: []
+general_education_elective:
+  note: 균형교양 외 선택교양·일반교양 — 최소학점 규정 없음. 졸업학점 130을 채우는 데 사용
+certification:
+  social_service:
+    sarang_nanum_hours_min: 12
+    total_volunteer_hours_min: 32
+  department_area_1:
+    any_of:
+    - 공인 어학 TOEIC 800 이상 또는 동급
+    - '자격증: 정보처리기사, 정보보안기사, 리눅스마스터1급, CCNA/CCNP, OCJP/OCA/OCP, SQLP 등'
+    - TOPCIT 250점 이상
+    - 취업자
+    - 본교 대학원 입학 예정자
+  department_area_2:
+    all_of:
+    - 캡스톤디자인(오픈소스 기반 산학협력 공동 프로젝트) 구현 + 교내·외 전시
+    - TOPCIT 2회 이상 응시 (3·4학년)
+notes:
+- 2021학번 학과 편람에는 '교양 25학점 이상'이라고 적혀 있으나, 대학 교육과정편성및운영기준(2021) 기준으로 교양필수 24학점을 계산합니다. 학교 e-Advisor 졸업요건확인과 꼭 대조하세요.
+- 소프트웨어 학과선정 과목은 학과가 지정한 1과목입니다 (지정 과목 미확인). 수강내역에서 교양필수 영역을 직접 골라 주세요.
+- 균형교양 타계열은 서로 다른 2개 영역에서 2학점씩 이수해야 합니다 (같은 영역 중복은 앱이 검사하지 않음).

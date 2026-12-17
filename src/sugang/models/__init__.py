@@ -42,6 +42,25 @@ class Prerequisite:
 
 
 @dataclass(frozen=True)
+class GECourse:
+    """교양필수 항목을 채우는 과목 하나 (예: 실용영어 I(말하기)초급, 1학기 1학점)."""
+
+    code: str
+    name: str
+    credits: float
+    term: str = ""  # 개설 학기 ("1", "2", "" = 제한 없음)
+
+
+@dataclass(frozen=True)
+class GEStep:
+    """순서대로 들어야 하는 교양필수의 한 단계 (예: 외국어 I → 1학기 2학점)."""
+
+    term: str
+    credits: float
+    name: str
+
+
+@dataclass(frozen=True)
 class GERequirement:
     """교양필수 항목 하나 (예: 참삶의길I 2학점)."""
 
@@ -49,7 +68,9 @@ class GERequirement:
     area: str
     name: str
     credits: float
-    courses: tuple[str, ...] = ()
+    courses: tuple[str, ...] = ()  # 이 이름의 과목은 자동으로 이 항목에 반영
+    offered: tuple[GECourse, ...] = ()  # 과목 검색에 보여줄 과목 (코드·학기 포함)
+    steps: tuple[GEStep, ...] = ()  # 학기 순서가 정해진 경우 (자동 계획이 따름)
 
 
 @dataclass(frozen=True)
@@ -60,6 +81,7 @@ class GraduationRules:
     cross_listing_max: float
     ge_required: tuple[GERequirement, ...]
     certification: dict = field(default_factory=dict, hash=False, compare=False)
+    notes: tuple[str, ...] = ()  # 이 교육과정에 대한 안내 (화면에 표시)
 
 
 @dataclass(frozen=True)

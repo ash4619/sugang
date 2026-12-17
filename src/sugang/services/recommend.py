@@ -47,6 +47,8 @@ def recommend(
             continue
         if c.category == TEACHING and not include_teaching:
             continue
+        if c.scope == "cross_listed":
+            continue  # 다른 학과 개설(크로스리스팅) 과목은 직접 골라 넣는다
         if not _offered(c, target_term):
             continue
 
@@ -95,6 +97,8 @@ def curriculum_for(catalog: Catalog, year: int, term: str, include_teaching: boo
         if c.year != year or not _offered(c, term):
             continue
         if c.category == TEACHING and not include_teaching:
+            continue
+        if c.scope == "cross_listed":
             continue
         required = c.category == MAJOR_REQUIRED
         reasons = [f"{year}학년 {term}학기 교육과정" + (" 전공필수" if required else "")]

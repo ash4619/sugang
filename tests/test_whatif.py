@@ -47,5 +47,6 @@ def test_catalog_for_entry_year():
     refs = discover_catalogs()
     assert catalog_for_entry_year(refs, "dcu/computer_engineering", 2026).year == "2026"
     assert catalog_for_entry_year(refs, "dcu/computer_engineering", 2030).year == "2026"
-    assert catalog_for_entry_year(refs, "dcu/computer_engineering", 2020).year == "2026"  # 더 오래된 게 없음
+    assert catalog_for_entry_year(refs, "dcu/computer_engineering", 2023).year == "2023"
+    assert catalog_for_entry_year(refs, "dcu/computer_engineering", 2018).year == "2020"  # 더 오래된 게 없음
     assert catalog_for_entry_year(refs, "nope/nope", 2026) is None

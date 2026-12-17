@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 
 from sugang.models import (
     GE_REQUIRED,
+    GERequirement,
     GENERAL_ELECTIVE,
     MAJOR_ELECTIVE,
     MAJOR_REQUIRED,
@@ -161,6 +162,23 @@ def _shortfalls(r: GraduationReport) -> list[str]:
     return out
 
 
+def _next_ge_chunk(req: GERequirement, earned: float, term: str) -> tuple[str, float]:
+    """이번 학기에 계획할 교양필수 (이름, 학점). 학기 순서(steps)가 있으면 다음 단계가 이번 학기일 때만."""
+    need = req.credits - earned
+    if need <= 0:
+        return req.name, 0.0
+    if not req.steps:
+        return req.name, need
+    done = 0.0
+    for step in req.steps:
+        done += step.credits
+        if earned < done:  # 아직 덜 들은 첫 단계
+            if step.term != term:
+                return step.name, 0.0  # 그 단계 학기까지 기다림
+            return step.name, min(done - earned, need)
+    return req.name, need
+
+
 # --- 자동 계획 ---
 def auto_plan(
     catalog: Catalog,
@@ -223,11 +241,12 @@ def auto_plan(
 
         # 2) 교양필수 (학기당 max_ge_per_term까지, 이른 학기부터)
         ge_budget = max_ge_per_term
-        for item in report.ge_items:
-            need = item.requirement.credits - item.earned
+        # 학기가 정해진 항목(예: 외국어 I→II)은 기회가 적으니 먼저 배정
+        for item in sorted(report.ge_items, key=lambda x: not x.requirement.steps):
+            name, need = _next_ge_chunk(item.requirement, item.earned, t[1])
             if need <= 0 or need > cap or need > ge_budget:
                 continue
-            add(item.requirement.name, need, GE_REQUIRED, ge_area=item.requirement.id)
+            add(name, need, GE_REQUIRED, ge_area=item.requirement.id)
             ge_budget -= need
 
         # 3) 전공선택: 남은 전공학점을 남은 학기에 고르게

@@ -1,0 +1,181 @@
+# 대구가톨릭대학교 컴퓨터소프트웨어학부 컴퓨터공학전공 — 2025학번 (단수전공)
+# 출처: 교육과정편람(2025) 컴퓨터공학전공·컴퓨터소프트웨어학부, 교육과정편성및운영기준(2025), 교양교육과정(2025)
+# 자세한 출처는 references/SOURCES.md
+meta:
+  university: 대구가톨릭대학교
+  school: 컴퓨터소프트웨어학부
+  major: 컴퓨터공학전공
+  curriculum_year: 2025
+  field: 자연공학
+  verified_at: '2026-12-17'
+credits:
+  total_min: 130
+  major_min: 72
+  general_required_total: 17
+  cross_listing_max: 21
+  major_required: from_curriculum
+general_education_required:
+- id: chamsam1
+  area: 건학이념및인성
+  name: 참삶의길I
+  credits: 2
+  courses:
+  - 참삶의길I
+  - 참삶의길Ⅰ
+- id: chamsam2
+  area: 건학이념및인성
+  name: 참삶의길II
+  credits: 2
+  courses:
+  - 참삶의길II
+  - 참삶의길Ⅱ
+- id: insung_camp
+  area: 건학이념및인성
+  name: 인성캠프
+  credits: 1
+  courses:
+  - 인성캠프
+- id: foreign_lang
+  area: 기초교양-외국어
+  name: 외국어 (동일 언어 4학점)
+  credits: 4
+  courses: []
+  note: '교양교육과정(2025) 기초교양-외국어: 1학기에 실용영어 I(말하기·회화) 또는 실용○○어 I, 2학기에 II'
+  steps:
+  - term: '1'
+    credits: 2
+    name: 외국어 I (실용영어 I 말하기·회화 또는 실용○○어 I)
+  - term: '2'
+    credits: 2
+    name: 외국어 II (실용영어 II 말하기·회화 또는 실용○○어 II)
+  offered:
+  - code: '107858'
+    name: 실용영어 I(말하기)초급
+    credits: 1.0
+    term: '1'
+  - code: '107859'
+    name: 실용영어 I(말하기)중급
+    credits: 1.0
+    term: '1'
+  - code: '107860'
+    name: 실용영어 I(말하기)고급
+    credits: 1.0
+    term: '1'
+  - code: '107861'
+    name: 실용영어 I(회화)초급
+    credits: 1.0
+    term: '1'
+  - code: '107862'
+    name: 실용영어 I(회화)중급
+    credits: 1.0
+    term: '1'
+  - code: '107863'
+    name: 실용영어 I(회화)고급
+    credits: 1.0
+    term: '1'
+  - code: '107870'
+    name: 실용중국어I
+    credits: 2.0
+    term: '1'
+  - code: '107872'
+    name: 실용일본어I
+    credits: 2.0
+    term: '1'
+  - code: '107874'
+    name: 실용러시아어I
+    credits: 2.0
+    term: '1'
+  - code: '107876'
+    name: 실용스페인어I
+    credits: 2.0
+    term: '1'
+  - code: '108518'
+    name: 실용한국어Ⅰ
+    credits: 2.0
+    term: '1'
+  - code: '107864'
+    name: 실용영어 II(말하기) 초급
+    credits: 1.0
+    term: '2'
+  - code: '107865'
+    name: 실용영어 II(말하기) 중급
+    credits: 1.0
+    term: '2'
+  - code: '107866'
+    name: 실용영어 II(말하기) 고급
+    credits: 1.0
+    term: '2'
+  - code: '107867'
+    name: 실용영어 II(회화)초급
+    credits: 1.0
+    term: '2'
+  - code: '107868'
+    name: 실용영어 II(회화)중급
+    credits: 1.0
+    term: '2'
+  - code: '107869'
+    name: 실용영어 II(회화) 고급
+    credits: 1.0
+    term: '2'
+  - code: '107871'
+    name: 실용중국어II
+    credits: 2.0
+    term: '2'
+  - code: '107873'
+    name: 실용일본어II
+    credits: 2.0
+    term: '2'
+  - code: '107875'
+    name: 실용러시아어II
+    credits: 2.0
+    term: '2'
+  - code: '107877'
+    name: 실용스페인어II
+    credits: 2.0
+    term: '2'
+  - code: '108519'
+    name: 실용한국어Ⅱ
+    credits: 2.0
+    term: '2'
+- id: reading
+  area: 기초교양-고전읽기
+  name: 독서와토론
+  credits: 2
+  courses:
+  - 독서와토론
+- id: ai_thinking
+  area: 기초교양-AI·SW
+  name: 문제해결과 컴퓨팅적사고
+  credits: 2
+  courses:
+  - 문제해결과컴퓨팅적사고
+  - 문제해결과 컴퓨팅적사고
+- id: coding
+  area: 기초교양-AI·SW
+  name: 실생활과 코딩 (C프로그래밍기초 외 택1)
+  credits: 2
+  courses:
+  - C프로그래밍기초
+- id: ai_problem
+  area: 기초교양-AI·SW
+  name: AI활용창의적문제해결
+  credits: 2
+  courses:
+  - AI활용창의적문제해결
+general_education_elective:
+  note: 글쓰기와말하기(자유선택), 균형교양, 일반교양 — 최소학점 규정 없음. 졸업학점 130을 채우는 데 사용
+certification:
+  social_service:
+    sarang_nanum_hours_min: 12
+    total_volunteer_hours_min: 32
+  department_area_1:
+    any_of:
+    - 공인 어학 TOEIC 800 이상 또는 동급
+    - '자격증: 정보처리기사, 정보보안기사, 리눅스마스터1급, CCNA/CCNP, OCJP/OCA/OCP, SQLP 등'
+    - TOPCIT 250점 이상
+    - 취업자
+    - 본교 대학원 입학 예정자
+  department_area_2:
+    all_of:
+    - 캡스톤디자인(오픈소스 기반 산학협력 공동 프로젝트) 구현 + 교내·외 전시
+    - TOPCIT 2회 이상 응시 (3·4학년)

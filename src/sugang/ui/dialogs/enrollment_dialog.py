@@ -19,7 +19,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from sugang.models import CATEGORIES, GE_REQUIRED, TERMS, Catalog, Enrollment
+from sugang.models import CATEGORIES, GE_ELECTIVE, GE_REQUIRED, TERMS, Catalog, Enrollment
 from sugang.services.enrollment import validate
 
 IN_PROGRESS = "(수강중)"
@@ -38,6 +38,12 @@ class EnrollmentDialog(QDialog):
         self.course_combo.addItem("직접 입력 (교양·타과 과목 등)", "")
         for c in sorted(catalog.courses, key=lambda c: (c.year, c.name)):
             self.course_combo.addItem(f"[{c.code}] {c.name} · {c.category} {c.credits:g}학점 · {c.year}학년", c.code)
+        self._ge_courses = {}
+        for r in catalog.rules.ge_required:
+            for o in r.offered:
+                self._ge_courses[o.code] = (o, r.id)
+                when = f" · {o.term}학기" if o.term else ""
+                self.course_combo.addItem(f"[{o.code}] {o.name} · {GE_REQUIRED} {o.credits:g}학점{when}", o.code)
         completer = self.course_combo.completer()
         completer.setFilterMode(Qt.MatchFlag.MatchContains)
         completer.setCompletionMode(QCompleter.CompletionMode.PopupCompletion)
@@ -74,6 +80,7 @@ class EnrollmentDialog(QDialog):
         form.addRow("학점", self.credits_spin)
         form.addRow("이수구분", self.category_combo)
         form.addRow("교양필수 항목", self.ge_combo)
+        self.ge_combo.setToolTip("교양선택 과목이 균형교양처럼 필수 영역을 채우면 해당 항목을 고르세요")
         form.addRow("수강 연도", self.year_spin)
         form.addRow("학기", self.term_combo)
         form.addRow("성적", self.grade_combo)
@@ -111,6 +118,16 @@ class EnrollmentDialog(QDialog):
         code = self.course_combo.itemData(index)
         if not code:
             return
+        if code in self._ge_courses:
+            o, ge_id = self._ge_courses[code]
+            self.code_edit.setText(o.code)
+            self.name_edit.setText(o.name)
+            self.credits_spin.setValue(o.credits)
+            self.category_combo.setCurrentText(GE_REQUIRED)
+            self.ge_combo.setCurrentIndex(max(self.ge_combo.findData(ge_id), 0))
+            if o.term in TERMS:
+                self.term_combo.setCurrentText(o.term)
+            return
         c = self.catalog.by_code()[code]
         self.code_edit.setText(c.code)
         self.name_edit.setText(c.name)
@@ -120,8 +137,9 @@ class EnrollmentDialog(QDialog):
             self.term_combo.setCurrentText(c.semesters[0])
 
     def _on_category_changed(self, category: str) -> None:
-        self.ge_combo.setEnabled(category == GE_REQUIRED)
-        if category != GE_REQUIRED:
+        # 교양필수는 항목 필수, 교양선택(균형교양 등)은 해당하면 선택
+        self.ge_combo.setEnabled(category in (GE_REQUIRED, GE_ELECTIVE))
+        if category not in (GE_REQUIRED, GE_ELECTIVE):
             self.ge_combo.setCurrentIndex(0)
 
     def enrollment(self) -> Enrollment:

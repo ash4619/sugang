@@ -11,7 +11,9 @@ from sugang.models import (
     Catalog,
     CatalogRef,
     Course,
+    GECourse,
     GERequirement,
+    GEStep,
     GradeScale,
     GraduationRules,
     Prerequisite,
@@ -76,11 +78,20 @@ def load_rules(path: Path) -> GraduationRules:
                 area=r["area"],
                 name=r["name"],
                 credits=float(r["credits"]),
-                courses=tuple(r.get("courses") or ()),
+                courses=tuple(r.get("courses") or ())
+                + tuple(o["name"] for o in r.get("offered") or ()),
+                offered=tuple(
+                    GECourse(str(o["code"]), o["name"], float(o["credits"]), str(o.get("term", "")))
+                    for o in r.get("offered") or ()
+                ),
+                steps=tuple(
+                    GEStep(str(s["term"]), float(s["credits"]), s["name"]) for s in r.get("steps") or ()
+                ),
             )
             for r in data.get("general_education_required") or []
         ),
         certification=data.get("certification") or {},
+        notes=tuple(data.get("notes") or ()),
     )
 
 

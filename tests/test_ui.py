@@ -56,8 +56,11 @@ def test_onboarding_picks_catalog_for_entry_year(app):
     d = OnboardingDialog(discover_catalogs())
     d.year_spin.setValue(2023)
     ref, entry = d.selected()
-    assert ref.year == "2026" and entry == 2023
-    assert "2026학번 기준" in d.notice.text()  # 데이터 없는 학번 경고
+    assert ref.year == "2023" and entry == 2023
+    assert "✔" in d.notice.text()
+    d.year_spin.setValue(2019)  # 데이터 없는 학번 → 가장 오래된 교육과정 + 경고
+    ref, entry = d.selected()
+    assert ref.year == "2020" and "2020" in d.notice.text() and "⚠" in d.notice.text()
 
 
 def test_main_window_reflects_store(window, catalog, store):
@@ -117,8 +120,10 @@ def test_recommend_by_entry_year_and_grade(window, catalog, store):
     names = {tab.table.item(r, 2).text() for r in range(tab.table.rowCount())}
     assert "데이터베이스" in names  # 3학년 1학기 과목
 
-    tab.entry_spin.setValue(2023)  # 데이터 없는 학번 → 가장 가까운 교육과정 + 경고
-    assert "2023학번 교육과정 데이터가 없어" in tab.info.text()
+    tab.entry_spin.setValue(2023)  # 다른 학번 → 그 학번 교육과정
+    assert "2023 교육과정 기준" in tab.info.text()
+    tab.entry_spin.setValue(2019)  # 데이터 없는 학번 → 가장 가까운 교육과정 + 경고
+    assert "2019학번 교육과정 데이터가 없어 2020" in tab.info.text()
     assert "다른 학번 기준" in tab.info.text()
 
 

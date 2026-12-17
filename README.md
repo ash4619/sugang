@@ -1,12 +1,13 @@
 # 수강계획 도우미
 
-대구가톨릭대학교 학생이 학과·학번을 고르고 수강내역을 넣으면 졸업까지 남은 요건, 학기별 계획과 예상 졸업 학기, 가정 시나리오(What-If)를 보여주는 PySide6 데스크톱 앱입니다. 현재 데이터: 컴퓨터공학전공 2026 교육과정.
+대구가톨릭대학교 학생이 학과·학번을 고르고 수강내역을 넣으면 졸업까지 남은 요건, 학기별 계획과 예상 졸업 학기, 가정 시나리오(What-If)를 보여주는 PySide6 데스크톱 앱입니다. 현재 데이터: 컴퓨터공학전공 2020~2026학번 교육과정 (학번마다 교양필수·크로스리스팅 기준이 다름 — `references/SOURCES.md`).
 
 ## 실행
 
 ```bash
 uv sync
-uv run sugang                 # 앱 실행
+uv run sugang                 # 데스크톱 앱 실행
+uv run sugang-web             # 웹 버전 실행 → http://127.0.0.1:8000
 uv run pytest                 # 테스트
 ```
 
@@ -15,6 +16,14 @@ uv run pytest                 # 테스트
 옵션: `--catalog dcu/computer_engineering/2026` (교육과정 직접 지정), `--db <파일>` (저장 위치, 기본 `user_data/sugang.db`).
 
 학과·학번 추가: `data/<학교>/<학과>/<연도>/`에 `courses.csv`, `graduation_rules.yaml`(+ 학과 폴더에 `grade_scale.yaml`)을 넣으면 선택 목록에 나타납니다. 학번에 맞는 폴더가 없으면 그 이전 가장 최근 교육과정을 쓰고 화면에 경고합니다.
+
+## 웹 버전
+
+`uv run sugang-web` (옵션 `--port 8000`, 외부 접속 허용은 `--host 0.0.0.0`). 데스크톱과 같은 7개 탭을 브라우저에서 씁니다.
+
+- 계산은 데스크톱과 같은 `services/`를 FastAPI(`src/sugang/web/app.py`)로 감싸서 합니다. 화면은 빌드 과정 없는 HTML/JS(`src/sugang/web/static/`).
+- **서버는 학생 데이터를 저장하지 않습니다.** 수강내역·계획은 브라우저 localStorage에만 있고, 계산할 때마다 요청에 실어 보냅니다. [백업 내보내기/불러오기]로 JSON 파일로 옮길 수 있습니다.
+- API 문서: `/api/docs`.
 
 ## 기능
 
@@ -32,6 +41,7 @@ uv run pytest                 # 테스트
 
 ```
 data/dcu/computer_engineering/
+  2020/ … 2025/                학번별 교육과정 (교육과정편람·운영기준·교양교육과정 연도별)
   2026/courses.csv            교과목 (편람 + 학부 홈페이지 대조)
   2026/graduation_rules.yaml  졸업요건
   2026/prerequisites.csv      선수과목 (⚠ 추정값)
@@ -43,6 +53,7 @@ src/sugang/
   repository/   데이터 로딩(catalog.py), 수강내역 SQLite(store.py)
   services/     enrollment · gpa · graduation · recommend · planner · whatif
   ui/           PySide6 화면
+  web/          웹 버전 (FastAPI API + static/ 화면)
 tests/
 user_data/      개인 수강내역 (git 제외)
 ```

@@ -22,7 +22,37 @@ general_education_required:
   - {id: chamsam1, area: 건학이념및인성, name: 참삶의길I, credits: 2, courses: [참삶의길I, 참삶의길Ⅰ]}
   - {id: chamsam2, area: 건학이념및인성, name: 참삶의길II, credits: 2, courses: [참삶의길II, 참삶의길Ⅱ]}
   - {id: insung_camp, area: 건학이념및인성, name: 인성캠프, credits: 1, courses: [인성캠프]}
-  - {id: foreign_lang, area: 기초교양-외국어, name: "외국어 (동일 언어 4학점)", credits: 4, courses: []}
+  - id: foreign_lang
+    area: 기초교양-외국어
+    name: "외국어 (동일 언어 4학점)"
+    credits: 4
+    # 교양교육과정(2026) 기초교양-외국어 22과목: 1학기에 I, 2학기에 II (실용영어는 말하기·회화 각 1학점)
+    steps:
+      - {term: "1", credits: 2, name: "외국어 I (실용영어 I 말하기·회화 또는 실용○○어 I)"}
+      - {term: "2", credits: 2, name: "외국어 II (실용영어 II 말하기·회화 또는 실용○○어 II)"}
+    offered:
+      - {code: "107858", name: "실용영어 I(말하기)초급", credits: 1, term: "1"}
+      - {code: "107859", name: "실용영어 I(말하기)중급", credits: 1, term: "1"}
+      - {code: "107860", name: "실용영어 I(말하기)고급", credits: 1, term: "1"}
+      - {code: "107861", name: "실용영어 I(회화)초급", credits: 1, term: "1"}
+      - {code: "107862", name: "실용영어 I(회화)중급", credits: 1, term: "1"}
+      - {code: "107863", name: "실용영어 I(회화)고급", credits: 1, term: "1"}
+      - {code: "107870", name: "실용중국어I", credits: 2, term: "1"}
+      - {code: "107872", name: "실용일본어I", credits: 2, term: "1"}
+      - {code: "107874", name: "실용러시아어I", credits: 2, term: "1"}
+      - {code: "107876", name: "실용스페인어I", credits: 2, term: "1"}
+      - {code: "108518", name: "실용한국어Ⅰ", credits: 2, term: "1"}
+      - {code: "107864", name: "실용영어 II(말하기) 초급", credits: 1, term: "2"}
+      - {code: "107865", name: "실용영어 II(말하기) 중급", credits: 1, term: "2"}
+      - {code: "107866", name: "실용영어 II(말하기) 고급", credits: 1, term: "2"}
+      - {code: "107867", name: "실용영어 II(회화)초급", credits: 1, term: "2"}
+      - {code: "107868", name: "실용영어 II(회화)중급", credits: 1, term: "2"}
+      - {code: "107869", name: "실용영어 II(회화) 고급", credits: 1, term: "2"}
+      - {code: "107871", name: "실용중국어II", credits: 2, term: "2"}
+      - {code: "107873", name: "실용일본어II", credits: 2, term: "2"}
+      - {code: "107875", name: "실용러시아어II", credits: 2, term: "2"}
+      - {code: "107877", name: "실용스페인어II", credits: 2, term: "2"}
+      - {code: "108519", name: "실용한국어Ⅱ", credits: 2, term: "2"}
   - {id: reading, area: 기초교양-고전읽기, name: 독서와토론, credits: 2, courses: [독서와토론]}
   - {id: ai_thinking, area: 기초교양-AI·SW, name: 인공지능시대의컴퓨팅적사고, credits: 2, courses: [인공지능시대의컴퓨팅적사고]}
   - {id: coding, area: 기초교양-AI·SW, name: "실생활과 코딩 (C프로그래밍기초 외 택1)", credits: 2, courses: [C프로그래밍기초]}
